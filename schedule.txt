@@ -1,5 +1,9 @@
 zone: ET
-stream: EST5EDT,M3.2.0,M11.1.0  http://2.29.111.190/listen/lhasa-ny/radio.mp3
+stream: EST5EDT,M3.2.0,M11.1.0       http://2.29.111.190/listen/lhasa-ny/radio.mp3
+stream: CST6CDT,M3.2.0,M11.1.0       http://2.29.111.190/listen/lhasa-uscentral/radio.mp3
+stream: PST8PDT,M3.2.0,M11.1.0       http://2.29.111.190/listen/lhasa-uswest/radio.mp3
+stream: CET-1CEST,M3.5.0,M10.5.0/3  http://2.29.111.190/listen/lhasa-eu/radio.mp3
+stream: IST-5:30                     http://2.29.111.190/listen/lhasa-in/radio.mp3
 དུས་ཚོད།	ལས་རིམ།
 0400-0900	ཞོགས་པའི་ཞལ་འདོན།
 0900-1100	སྲོལ་རྒྱུན་རོལ་དབྱངས།
