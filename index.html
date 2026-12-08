@@ -9,8 +9,12 @@
   <meta property="og:title" content="Radio Lhasa · ལྷ་སའི་རླུང་འཕྲིན།">
   <meta property="og:description" content="Tibetan songs and prayers with DJ Tenzin Ali, live around the clock.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="images/potala-1000.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Ccircle cx='54' cy='54' r='54' fill='%23e81e4d'/%3E%3Ccircle cx='54' cy='54' r='7' fill='white'/%3E%3Cpath d='M44.1 44.1a14 14 0 0 0 0 19.8M63.9 44.1a14 14 0 0 1 0 19.8M37 37a24 24 0 0 0 0 34M71 37a24 24 0 0 1 0 34' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:image" content="https://lhasaradio.vercel.app/images/radio-lhasa-logo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=Noto+Serif+Tibetan:wght@400;700&display=swap" rel="stylesheet">
@@ -150,7 +154,7 @@
       color: inherit;
       text-decoration: none;
     }
-    .brand svg { width: 34px; height: 34px; flex: none; }
+    .brand img { height: 48px; width: auto; flex: none; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .35)); }
     .pill {
       display: inline-flex;
       align-items: center;
@@ -403,22 +407,76 @@
       font-size: 14px;
       color: rgba(255, 255, 255, .72);
     }
-    /* caster.fm's player, trimmed to its control bar (its own margins are cut off) */
-    .caster {
-      position: relative;
-      height: 47px;
+    /* Our own player: play button, station, volume */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       margin-top: 18px;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, .3);
+      padding: 10px 14px 10px 10px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, .28);
+      border: 1px solid rgba(255, 255, 255, .12);
     }
-    .caster .cstrEmbed {
-      position: absolute;
-      left: -8px;
-      bottom: -9px;
-      width: calc(100% + 16px) !important; /* caster.fm's script sets width: 100% */
+    .play {
+      flex: none;
+      width: 52px;
+      height: 52px;
+      border: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #a3163a;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+      transition: transform .15s ease;
     }
-    .caster iframe { display: block; }
+    .play:hover { transform: scale(1.05); }
+    .play:focus-visible, .stations button:focus-visible { outline: 3px solid #ffd2dc; outline-offset: 3px; }
+    .play svg { width: 22px; height: 22px; }
+    .play .i-pause, .play .i-wait { display: none; }
+    .play.playing .i-play { display: none; }
+    .play.playing .i-pause { display: block; }
+    .play.loading .i-play, .play.loading .i-pause { display: none; }
+    .play.loading .i-wait { display: block; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .controls-text { min-width: 0; flex: 1; line-height: 1.3; }
+    .controls-text strong { display: block; font-size: 15px; }
+    .controls-text span { font-size: 12.5px; color: rgba(255, 255, 255, .68); }
+    .volume {
+      flex: none;
+      width: 96px;
+      accent-color: #fff;
+    }
+    @media (hover: none) { .volume { display: none; } } /* phones use their own buttons */
+    .stations {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .stations-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .6);
+      flex-basis: 100%;
+      margin-bottom: 2px;
+    }
+    .stations button {
+      font: 600 13px/1 Inter, system-ui, sans-serif;
+      color: #fff;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .stations button:hover { background: rgba(255, 255, 255, .18); }
+    .stations button[aria-pressed="true"] { background: #fff; color: #a3163a; border-color: #fff; }
     @media (max-width: 420px) {
       .cover { width: 104px; height: 104px; }
       .np-title { font-size: 17px; }
@@ -486,7 +544,7 @@
     footer a { color: inherit; }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-photo, .pill .dot, .player-head h2::before { animation: none; }
+      .hero-photo, .pill .dot, .player-head h2::before, .play.loading .i-wait { animation: none; }
     }
   </style>
 </head>
@@ -505,11 +563,7 @@
 
     <nav class="wrap" aria-label="Site">
       <a class="brand" href="./">
-        <svg viewBox="0 0 108 108" aria-hidden="true">
-          <circle cx="54" cy="54" r="54" fill="#e81e4d"/>
-          <circle cx="54" cy="54" r="7" fill="#fff"/>
-          <path d="M44.1 44.1a14 14 0 0 0 0 19.8M63.9 44.1a14 14 0 0 1 0 19.8M37 37a24 24 0 0 0 0 34M71 37a24 24 0 0 1 0 34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-        </svg>
+        <img src="images/logo-nav.png" alt="" width="60" height="48">
         Radio Lhasa
       </a>
       <span class="pill"><span class="dot"></span><span>On air</span></span>
@@ -543,9 +597,20 @@
             <p class="np-artist">with DJ Tenzin Ali</p>
           </div>
         </div>
-        <div class="caster">
-          <!-- caster.fm player (public token only); only its control bar shows -->
-          <div data-type="newStreamPlayer" data-publicToken="559cee41-6071-4a67-bfca-e69331aba8f8" data-theme="dark" data-color="e81e4d" data-channelId="" data-rendered="false" class="cstrEmbed"><a href="https://www.caster.fm">Shoutcast Hosting</a> <a href="https://www.caster.fm">Stream Hosting</a> <a href="https://www.caster.fm">Radio Server Hosting</a></div>
+        <div class="controls">
+          <button class="play" id="play" type="button" aria-label="Play">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></svg>
+            <svg class="i-wait" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+          </button>
+          <div class="controls-text">
+            <strong id="station-name">Radio Lhasa</strong>
+            <span id="station-note">Press play to listen</span>
+          </div>
+          <input class="volume" id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        </div>
+        <div class="stations" id="stations" role="group" aria-label="Choose a station">
+          <span class="stations-label">Station</span>
         </div>
       </section>
     </div>
@@ -584,59 +649,206 @@
 
   <footer class="wrap">
     <span>© <span id="year">2026</span> Radio Lhasa · DJ Tenzin Ali</span>
-    <span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Potala_Palace_and_reflection_in_Lhasa,_Tibet.jpg">Potala Palace</a> by Jan Kranendonk, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized · Streaming by <a href="https://www.caster.fm">caster.fm</a></span>
+    <span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Potala_Palace_and_reflection_in_Lhasa,_Tibet.jpg">Potala Palace</a> by Jan Kranendonk, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized</span>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Now playing: the song title from the caster.fm server, with its cover picture.
-    // Playback itself is caster.fm's player (its control bar under the cover).
+    // Our own player. Five stations on stream.radiolhasa.com, one per region, each
+    // running its schedule in its own time zone. The page picks the station whose
+    // clock is closest to the listener's (no location prompt: only the browser's
+    // time zone), and the listener can switch; their choice is remembered.
     (function () {
-      var STATUS = "https://morcast.caster.fm:14433/status-json.xsl";
+      var SERVER = "https://stream.radiolhasa.com";
       var STATION_COVER = "images/covers/radio-lhasa-512.jpg";
-      var player = document.getElementById("player");
-      var titleEl = document.getElementById("np-title");
-      var coverEl = document.getElementById("cover");
-      var statusEl = document.getElementById("np-status");
-      var pill = document.querySelector(".pill");
-      var covers = {}; // optional per-song pictures: images/covers/covers.json
+      var ORDER = ["lhasa-ny", "lhasa-uscentral", "lhasa-uswest", "lhasa-eu", "lhasa-in"];
+      var $ = function (id) { return document.getElementById(id); };
+      var player = $("player"), titleEl = $("np-title"), artistEl = document.querySelector(".np-artist");
+      var coverEl = $("cover"), statusEl = $("np-status"), pill = document.querySelector(".pill");
+      var playBtn = $("play"), nameEl = $("station-name"), noteEl = $("station-note");
+      var volumeEl = $("volume"), chips = $("stations");
+      var audio = new Audio();
+      audio.preload = "none";
+      var stations = [];   // from the server: [{code, name, tz, url}]
+      var current = null;  // station shown and played
+      var autoPicked = false;
+      var wantPlay = false;
+      var pollTimer = null;
 
       function clean(t) { return (t || "").replace(/\s+/g, " ").trim(); }
-      function coverFor(title) {
-        var key = clean(title).toLowerCase();
-        for (var name in covers) {
-          if (key && key.indexOf(name.toLowerCase()) !== -1) return covers[name];
-        }
-        return STATION_COVER;
+      function shortName(n) { return clean(n).replace(/^Radio Lhasa\s*[–—-]\s*/i, ""); }
+      function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+      function stored(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+      // Minutes ahead of UTC, now, in a time zone (handles summer time).
+      function offset(tz) {
+        try {
+          var parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23",
+            year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" })
+            .formatToParts(new Date());
+          var v = {};
+          parts.forEach(function (p) { v[p.type] = +p.value; });
+          var asUtc = Date.UTC(v.year, v.month - 1, v.day, v.hour % 24, v.minute);
+          return Math.round((asUtc - Date.now()) / 60000);
+        } catch (e) { return null; }
       }
-      function show(title, onAir) {
-        var song = clean(title);
-        titleEl.textContent = onAir ? (song || "Radio Lhasa") : "Radio Lhasa is off air right now";
-        var art = coverFor(song);
+      // The station whose local clock is closest to the listener's own.
+      function closest() {
+        var mine = -new Date().getTimezoneOffset(), best = null, bestGap = 1e9;
+        stations.forEach(function (st) {
+          var o = offset(st.tz);
+          if (o == null) return;
+          var gap = Math.abs(o - mine) % 1440;
+          gap = Math.min(gap, 1440 - gap);
+          if (gap < bestGap) { bestGap = gap; best = st; }
+        });
+        return best || stations[0];
+      }
+
+      function setButton(state) { // "play" | "loading" | "playing"
+        playBtn.classList.toggle("loading", state === "loading");
+        playBtn.classList.toggle("playing", state === "playing");
+        playBtn.setAttribute("aria-label", state === "play" ? "Play" : "Pause");
+      }
+      function note() {
+        noteEl.textContent = autoPicked ? "Picked for your time zone · change below" : "Your choice";
+      }
+
+      function startAudio() {
+        if (!current) return;
+        wantPlay = true;
+        setButton("loading");
+        audio.src = current.url + "?t=" + Date.now(); // always join live, never old buffer
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { wantPlay = false; setButton("play"); });
+      }
+      function stopAudio() {
+        wantPlay = false;
+        audio.pause();
+        audio.removeAttribute("src"); // stop downloading while paused
+        audio.load();
+        setButton("play");
+      }
+      playBtn.addEventListener("click", function () { wantPlay ? stopAudio() : startAudio(); });
+      audio.addEventListener("playing", function () { if (wantPlay) setButton("playing"); });
+      audio.addEventListener("waiting", function () { if (wantPlay) setButton("loading"); });
+      audio.addEventListener("error", function () {
+        if (!wantPlay) return;
+        setButton("loading");
+        setTimeout(function () { if (wantPlay) startAudio(); }, 4000); // reconnect after a drop
+      });
+
+      var vol = parseFloat(stored("lhasa-volume"));
+      if (vol >= 0 && vol <= 1) { audio.volume = vol; volumeEl.value = vol; }
+      volumeEl.addEventListener("input", function () {
+        audio.volume = +volumeEl.value;
+        store("lhasa-volume", volumeEl.value);
+      });
+
+      function choose(st, byListener) {
+        current = st;
+        if (byListener) { autoPicked = false; store("lhasa-station", st.code); }
+        nameEl.textContent = "Radio Lhasa · " + st.short;
+        note();
+        [].forEach.call(chips.querySelectorAll("button"), function (b) {
+          b.setAttribute("aria-pressed", b.dataset.code === st.code ? "true" : "false");
+        });
+        if (wantPlay) startAudio();
+        poll();
+      }
+
+      function showSong(d) {
+        var onAir = !!(d && d.is_online);
+        var song = (d && d.now_playing && d.now_playing.song) || {};
+        var title = clean(song.title) || clean(song.text);
+        var artist = clean(song.artist);
+        titleEl.textContent = onAir ? (title || "Radio Lhasa") : "This station is off air right now";
+        artistEl.textContent = onAir && artist ? artist : "with DJ Tenzin Ali";
+        var art = STATION_COVER;
+        if (onAir && song.art) {
+          art = artCache[song.art] || STATION_COVER;
+          if (!(song.art in artCache)) checkArt(song.art);
+        }
         if (coverEl.getAttribute("src") !== art) coverEl.src = art;
         player.classList.toggle("off", !onAir);
         statusEl.textContent = onAir ? "On air" : "Off air";
         if (pill) pill.lastChild.textContent = onAir ? "On air" : "Off air";
+        if ("mediaSession" in navigator && window.MediaMetadata) {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: title || "Radio Lhasa", artist: artist || "DJ Tenzin Ali",
+            album: "Radio Lhasa · " + current.short,
+            artwork: [{ src: new URL(art, location.href).href, sizes: "512x512" }]
+          });
+        }
       }
-      function poll() {
-        fetch(STATUS, { cache: "no-store" })
-          .then(function (r) { return r.json(); })
-          .then(function (d) {
-            var list = [].concat((d.icestats && d.icestats.source) || []);
-            var src = list.filter(function (s) { return s && /\/EJU95$/.test(s.listenurl || ""); })[0];
-            show(src && src.title, !!src);
+      // AzuraCast sends a song's own picture directly, and redirects to its generic
+      // music-note image when the song has none: then we show our logo instead.
+      var artCache = {};
+      function checkArt(url) {
+        artCache[url] = STATION_COVER;
+        fetch(url, { redirect: "manual" })
+          .then(function (r) {
+            artCache[url] = (r.ok && r.type !== "opaqueredirect") ? url : STATION_COVER;
+            if (artCache[url] !== STATION_COVER && lastSong) showSong(lastSong);
           })
-          .catch(function () { statusEl.textContent = "Live"; });
+          .catch(function () {});
       }
-      fetch("images/covers/covers.json", { cache: "no-cache" })
-        .then(function (r) { return r.ok ? r.json() : {}; })
-        .then(function (c) { covers = c || {}; })
-        .catch(function () {})
-        .then(poll);
-      setInterval(poll, 15000);
+      var lastSong = null;
+      function poll() {
+        clearTimeout(pollTimer);
+        if (!current) return;
+        var asked = current.code;
+        fetch(SERVER + "/api/nowplaying/" + asked, { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (current.code === asked) { lastSong = d; showSong(d); } })
+          .catch(function () { statusEl.textContent = "Live"; })
+          .then(function () { pollTimer = setTimeout(poll, 15000); });
+      }
+      coverEl.addEventListener("error", function () {
+        if (coverEl.getAttribute("src") !== STATION_COVER) coverEl.src = STATION_COVER;
+      });
+
+      function loadStations(tries) {
+      fetch(SERVER + "/api/stations", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (list) {
+          stations = list.filter(function (st) { return st.is_public; }).map(function (st) {
+            return { code: st.shortcode, name: st.name, short: shortName(st.name),
+                     tz: st.timezone, url: st.listen_url };
+          }).sort(function (a, b) {
+            var i = ORDER.indexOf(a.code), j = ORDER.indexOf(b.code);
+            return (i < 0 ? 99 : i) - (j < 0 ? 99 : j);
+          });
+          if (!stations.length) throw new Error("no stations");
+          stations.forEach(function (st) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.dataset.code = st.code;
+            b.textContent = st.short;
+            b.addEventListener("click", function () { choose(st, true); });
+            chips.appendChild(b);
+          });
+          var saved = stored("lhasa-station");
+          var pick = stations.filter(function (st) { return st.code === saved; })[0];
+          if (!pick) { pick = closest(); autoPicked = true; }
+          choose(pick, false);
+        })
+        .catch(function () {
+          if (stations.length) return;
+          statusEl.textContent = "Connecting…";
+          if (tries > 2) noteEl.textContent = "Can't reach the station yet, still trying";
+          setTimeout(function () { loadStations(tries + 1); }, Math.min(30000, 3000 * tries));
+        });
+      }
+      loadStations(1);
+
+      if ("mediaSession" in navigator) {
+        navigator.mediaSession.setActionHandler("play", startAudio);
+        navigator.mediaSession.setActionHandler("pause", stopAudio);
+        try { navigator.mediaSession.setActionHandler("stop", stopAudio); } catch (e) {}
+      }
     })();
   </script>
-  <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
 </body>
 </html>
