@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Send us your song · Radio Lhasa</title>
+  <meta name="description" content="Tibetan singers: send your song to Radio Lhasa to be played on the air.">
+  <meta name="theme-color" content="#0d1424">
+  <meta property="og:title" content="Send your song to Radio Lhasa">
+  <meta property="og:description" content="Tibetan singers: send your song to Radio Lhasa to be played on the air.">
+  <meta property="og:image" content="https://lhasaradio.vercel.app/images/radio-lhasa-logo.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f3ee;
+      --surface: #ffffff;
+      --ink: #191512;
+      --muted: #6b625b;
+      --line: #e8ded3;
+      --accent: #e81e4d;
+      --accent-soft: rgba(232, 30, 77, .12);
+      --shadow: 0 2px 6px rgba(20, 16, 12, .06), 0 24px 60px rgba(20, 16, 12, .14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0c0b;
+        --surface: #1a1715;
+        --ink: #f4eee8;
+        --muted: #a89c92;
+        --line: #2e2824;
+        --accent: #ff4d72;
+        --accent-soft: rgba(255, 77, 114, .14);
+        --shadow: 0 2px 6px rgba(0, 0, 0, .4), 0 24px 60px rgba(0, 0, 0, .5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 17px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); }
+    .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px; }
+    nav { display: flex; align-items: center; padding: 20px 0; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: inherit; text-decoration: none; font-weight: 700;
+    }
+    h1 {
+      font: 800 clamp(30px, 6vw, 44px)/1.15 Fraunces, Georgia, serif;
+      margin: 24px 0 12px;
+    }
+    .intro { color: var(--muted); margin: 0 0 28px; }
+    form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+    }
+    @media (min-width: 600px) { form { padding: 32px; } }
+    fieldset { border: 0; margin: 0 0 24px; padding: 0; }
+    legend {
+      font: 600 13px/1.4 Inter, sans-serif;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 12px; padding: 0;
+    }
+    label { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+    label .opt { font-weight: 400; color: var(--muted); }
+    input[type=text], input[type=email], input[type=tel], textarea {
+      width: 100%;
+      font: inherit; font-size: 16px;
+      color: inherit; background: var(--bg);
+      border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+    .row { display: grid; gap: 0 16px; }
+    @media (min-width: 600px) { .row { grid-template-columns: 1fr 1fr; } }
+    .check {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-weight: 400; font-size: 15px; margin: 12px 0;
+    }
+    .check input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+    button {
+      font: 600 16px/1 Inter, sans-serif;
+      color: #fff; background: var(--accent);
+      border: 0; border-radius: 999px;
+      padding: 14px 26px; cursor: pointer;
+    }
+    button:hover { filter: brightness(1.08); }
+    .note { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+    .sent {
+      display: none;
+      background: var(--accent-soft); border-radius: 12px;
+      padding: 14px 16px; margin-top: 18px; font-size: 15px;
+    }
+    .sent.show { display: block; }
+    .error { color: var(--accent); font-size: 15px; margin: 12px 0 0; }
+    .error:empty { display: none; }
+    input[type=file] { width: 100%; font: inherit; font-size: 15px; padding: 10px 0; }
+    select {
+      width: 100%; font: inherit; font-size: 16px; color: inherit; background: var(--bg);
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+    }
+    .progress { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 14px 0 0; display: none; }
+    .progress.show { display: block; }
+    .progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+    .hint { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+    button:disabled { opacity: .6; cursor: default; }
+    footer {
+      padding: 48px 0 36px; color: var(--muted); font-size: 13px;
+    }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./">
+        <img src="images/logo-nav.png" alt="" width="60" height="48">
+        Radio Lhasa
+      </a>
+    </nav>
+
+    <main>
+      <h1>Send us your song</h1>
+      <p class="intro">Are you a Tibetan singer or musician? Send your song and we will listen to it. If it fits Radio Lhasa, we will play it on the air for listeners around the world. Playing your song is free, and we will tell you by email what we decide.</p>
+
+      <form id="song" novalidate>
+        <fieldset>
+          <legend>About you</legend>
+          <div class="row">
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" type="text" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <label for="phone">Phone or WhatsApp <span class="opt">(optional)</span></label>
+          <input id="phone" type="tel" autocomplete="tel">
+        </fieldset>
+
+        <fieldset>
+          <legend>Your song</legend>
+          <label for="file">Song file (MP3)</label>
+          <input id="file" type="file" accept=".mp3,audio/mpeg" required>
+          <p class="hint">MP3 only, up to 40 MB.</p>
+          <div class="row">
+            <div>
+              <label for="title">Song title</label>
+              <input id="title" type="text" required>
+            </div>
+            <div>
+              <label for="artist">Singer or band</label>
+              <input id="artist" type="text" required>
+            </div>
+          </div>
+          <label for="kind">Kind of song</label>
+          <select id="kind" required>
+            <option value="">Choose…</option>
+            <option>Modern songs</option>
+            <option>Traditional music</option>
+            <option>Various songs</option>
+            <option>Night songs</option>
+            <option>Morning prayers</option>
+            <option>Evening prayers</option>
+            <option>Not sure</option>
+          </select>
+          <label for="credits">Lyrics, music and other credits <span class="opt">(optional)</span></label>
+          <textarea id="credits" placeholder="e.g. Lyrics: … · Music: … · Released: 2025"></textarea>
+          <label for="message">Message to Radio Lhasa <span class="opt">(optional)</span></label>
+          <textarea id="message"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Permission</legend>
+          <label class="check"><input type="checkbox" id="rights" required>
+            <span>I own the rights to this song or have permission from everyone who does (singer, songwriter, label), and I allow Radio Lhasa to play it on the air and online, free of charge.</span></label>
+        </fieldset>
+
+        <!-- Left empty by people; robots fill it in -->
+        <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+        <button type="submit" id="send">Send my song</button>
+        <div class="progress" id="progress"><span></span></div>
+        <p class="error" id="error" role="alert"></p>
+        <p class="sent" id="sent" role="status"></p>
+      </form>
+    </main>
+
+    <footer>© <span id="year">2026</span> Radio Lhasa · <a href="./">Back to the radio</a> · <a href="copyright.html">Copyright complaint</a></footer>
+  </div>
+
+  <script src="js/blob-upload.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // The MP3 goes straight to the station's file storage (Vercel Blob, with ikorwa.com's
+    // permission), then the details go to ikorwa.com, where the admin listens and decides.
+    var API = "https://www.ikorwa.com/api/songs";
+    var MAX = 40 * 1024 * 1024;
+    var form = document.getElementById("song");
+    var send = document.getElementById("send");
+    var err = document.getElementById("error");
+    var sent = document.getElementById("sent");
+    var bar = document.getElementById("progress");
+    var fileInput = document.getElementById("file");
+    function v(id) { return document.getElementById(id).value.trim(); }
+
+    // A plain file name for storage; the real names travel with the details
+    function safeName(s) {
+      var t = s.replace(/\.mp3$/i, "").normalize("NFKD").replace(/[^A-Za-z0-9 _-]+/g, "").trim().replace(/\s+/g, "-").slice(0, 60);
+      return "songs/" + (t || "song") + ".mp3";
+    }
+
+    function fail(message) {
+      err.textContent = message;
+      send.disabled = false;
+      send.textContent = "Send my song";
+      bar.classList.remove("show");
+    }
+
+    fileInput.addEventListener("change", function () {
+      var f = fileInput.files[0];
+      fileInput.setCustomValidity("");
+      if (!f) return;
+      if (!/\.mp3$/i.test(f.name)) fileInput.setCustomValidity("Please choose an MP3 file.");
+      else if (f.size > MAX) fileInput.setCustomValidity("This file is bigger than 40 MB.");
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      err.textContent = "";
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (document.getElementById("website").value) return;
+
+      var file = fileInput.files[0];
+      send.disabled = true;
+      send.textContent = "Sending your song…";
+      bar.classList.add("show");
+      bar.firstElementChild.style.width = "0";
+
+      window.blobUpload(safeName(file.name), file, {
+        access: "public",
+        handleUploadUrl: API + "/upload",
+        contentType: "audio/mpeg",
+        onUploadProgress: function (p) { bar.firstElementChild.style.width = p.percentage + "%"; }
+      }).then(function (blob) {
+        send.textContent = "Almost done…";
+        var body = {
+          name: v("name"), email: v("email"), phone: v("phone"),
+          title: v("title"), artist: v("artist"), kind: v("kind"),
+          credits: v("credits"), message: v("message"),
+          file: blob.url, fileName: file.name, rights: document.getElementById("rights").checked
+        };
+        return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+          .then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (j) {
+              if (!r.ok) throw new Error(j.error || "Your song couldn’t be sent just now.");
+              return j;
+            });
+          })
+          .then(function (j) {
+            Array.prototype.forEach.call(form.querySelectorAll("fieldset, button, .progress"), function (el) { el.hidden = true; });
+            bar.classList.remove("show");
+            sent.textContent = "Thank you! We have received “" + body.title + "”" +
+              (j.id ? " (reference " + j.id + ")" : "") + ". We will listen to it and write to " + body.email + ".";
+            sent.classList.add("show");
+            sent.scrollIntoView({ block: "center" });
+          });
+      }).catch(function (e2) {
+        var m = e2 && e2.message;
+        fail((m && !/fetch|token|network|blob/i.test(m) ? m : "Your song couldn’t be sent just now.") + " Please try again in a few minutes.");
+      });
+    });
+  </script>
+</body>
+</html>

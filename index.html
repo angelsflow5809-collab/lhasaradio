@@ -544,6 +544,41 @@
     .cards strong { display: block; font-size: 16px; margin-bottom: 2px; }
     .cards span { color: var(--muted); font-size: 14px; line-height: 1.5; }
 
+    /* ---------- For singers ---------- */
+    .singers { padding-top: 40px; }
+    .singers-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 28px;
+    }
+    .singers h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(24px, 3.5vw, 30px);
+      line-height: 1.1;
+      margin: 0 0 6px;
+    }
+    .singers p { margin: 0; color: var(--muted); max-width: 52ch; }
+    .singers-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      white-space: nowrap;
+    }
+    .singers-btn:hover { filter: brightness(1.08); }
+
     footer {
       padding-top: 56px;
       padding-bottom: 36px;
@@ -658,10 +693,20 @@
         </li>
       </ul>
     </section>
+
+    <section class="singers wrap" aria-labelledby="singers-title">
+      <div class="singers-box">
+        <div>
+          <h2 id="singers-title">Are you a singer?</h2>
+          <p>Send us your song. If it fits Radio Lhasa, we will play it for listeners around the world.</p>
+        </div>
+        <a class="singers-btn" href="songs.html">Send us your song <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="wrap">
-    <span>© <span id="year">2026</span> Radio Lhasa · DJ Tenzin Ali · <a href="copyright.html">Copyright complaint</a></span>
+    <span>© <span id="year">2026</span> Radio Lhasa · DJ Tenzin Ali · <a href="songs.html">Send us your song</a> · <a href="copyright.html">Copyright complaint</a></span>
     <span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Potala_Palace_and_reflection_in_Lhasa,_Tibet.jpg">Potala Palace</a> by Jan Kranendonk, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized</span>
   </footer>
 
