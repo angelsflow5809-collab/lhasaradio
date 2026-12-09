@@ -212,6 +212,7 @@
       .hero { min-height: 0; }
       .hero-body { padding-top: 28px; }
     }
+    .hero-text { container-type: inline-size; } /* the headline sizes itself to this column */
     .eyebrow {
       font-size: 13px;
       font-weight: 600;
@@ -279,7 +280,11 @@
     h1.name-bo {
       margin: 8px 0 12px;
       font-family: "CTRC Tsumachu", "Noto Serif Tibetan", "Jomolhari", serif;
+      /* One line, as wide as its column allows: the name is about 8.7em wide in Tsumachu,
+         so 11% of the column keeps it, with its flourishes, inside. */
       font-size: clamp(36px, 7vw, 58px);
+      font-size: min(11cqi, 72px);
+      white-space: nowrap;
       line-height: 2.1; /* Tsumachu's flourishes reach far above and below the line */
       padding: .35em 0 .25em;
       font-weight: 400;
