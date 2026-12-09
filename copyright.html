@@ -100,6 +100,9 @@
       padding: 14px 16px; margin-top: 18px; font-size: 15px;
     }
     .sent.show { display: block; }
+    .error { color: var(--accent); font-size: 15px; margin: 12px 0 0; }
+    .error:empty { display: none; }
+    button:disabled { opacity: .6; cursor: default; }
     footer {
       padding: 48px 0 36px; color: var(--muted); font-size: 13px;
     }
@@ -117,7 +120,7 @@
 
     <main>
       <h1>Copyright complaint</h1>
-      <p class="intro">If Radio Lhasa has played music that you own the rights to, or that you represent, and you did not give permission, tell us here. We review every complaint and take music off the air when the complaint is valid. We reply by email.</p>
+      <p class="intro">If Radio Lhasa has played music that you own the rights to, or that you represent, and you did not give permission, tell us here. We review every complaint and take music off the air when the complaint is valid. We reply to the email address you give.</p>
 
       <form id="claim" novalidate>
         <fieldset>
@@ -180,9 +183,12 @@
           <input id="signature" name="signature" type="text" required>
         </fieldset>
 
-        <button type="submit">Send complaint</button>
-        <p class="note">Sending opens your email app with the complaint filled in; press Send there. If nothing opens, email us at <a id="addr-link" href="#"><span id="addr">our address</span></a>.</p>
-        <p class="sent" id="sent" role="status">Your email app should now be open with the complaint. Press Send there to reach us.</p>
+        <!-- Left empty by people; robots fill it in -->
+        <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+        <button type="submit" id="send">Send complaint</button>
+        <p class="error" id="error" role="alert"></p>
+        <p class="sent" id="sent" role="status"></p>
       </form>
     </main>
 
@@ -192,45 +198,48 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // The address is put together here, not written in the page, to keep it from spam harvesters.
-    var TO = ["angelsflow5809", "gmail.com"].join("@");
-    document.getElementById("addr").textContent = TO;
-    document.getElementById("addr-link").href = "mailto:" + TO + "?subject=" + encodeURIComponent("Copyright complaint");
-
+    // Complaints go to the ikorwa.com admin, where they are kept privately
+    var API = "https://www.ikorwa.com/api/copyright";
     var form = document.getElementById("claim");
+    var send = document.getElementById("send");
+    var err = document.getElementById("error");
+    var sent = document.getElementById("sent");
     function v(id) { return document.getElementById(id).value.trim(); }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      err.textContent = "";
       // Show the browser's own messages for anything missing.
       if (!form.checkValidity()) { form.reportValidity(); return; }
 
-      var lines = [
-        "COPYRIGHT COMPLAINT · Radio Lhasa",
-        "",
-        "Name: " + v("name"),
-        "Email: " + v("email"),
-        "Company or label: " + (v("org") || "-"),
-        "Phone: " + (v("phone") || "-"),
-        "Role: " + v("role"),
-        "",
-        "Work: " + v("title") + " by " + v("artist"),
-        "Proof of rights: " + (v("proof") || "-"),
-        "",
-        "Heard on Radio Lhasa: " + v("heard"),
-        "Other details: " + (v("details") || "-"),
-        "",
-        "[x] I believe in good faith that Radio Lhasa's use of this music is not authorized by the copyright owner, its agent, or the law.",
-        "[x] The information in this complaint is accurate, and I am the copyright owner or am authorized to act on the owner's behalf.",
-        "",
-        "Signature: " + v("signature"),
-        "Date: " + new Date().toISOString().slice(0, 10)
-      ];
-      var subject = "Copyright complaint: " + v("title") + " by " + v("artist");
-      location.href = "mailto:" + TO +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(lines.join("\n"));
-      document.getElementById("sent").classList.add("show");
+      var body = { website: document.getElementById("website").value,
+        goodFaith: document.getElementById("faith").checked,
+        accurate: document.getElementById("accurate").checked };
+      ["name", "email", "org", "phone", "role", "title", "artist", "proof", "heard", "details", "signature"]
+        .forEach(function (k) { body[k] = v(k); });
+
+      send.disabled = true;
+      send.textContent = "Sending…";
+      fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok) throw new Error(j.error || "Your complaint couldn’t be sent just now.");
+            return j;
+          });
+        })
+        .then(function (j) {
+          Array.prototype.forEach.call(form.querySelectorAll("fieldset, button"), function (el) { el.hidden = true; });
+          sent.textContent = "Thank you. We have received your complaint" +
+            (j.id && j.id !== "ok" ? " (reference " + j.id + ")" : "") + " and will reply to " + body.email + ".";
+          sent.classList.add("show");
+          sent.scrollIntoView({ block: "center" });
+        })
+        .catch(function (e2) {
+          err.textContent = (e2 && e2.message && e2.message !== "Failed to fetch" ? e2.message : "Your complaint couldn’t be sent just now.") +
+            " Please try again in a few minutes.";
+          send.disabled = false;
+          send.textContent = "Send complaint";
+        });
     });
   </script>
 </body>
