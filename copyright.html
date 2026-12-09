@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Copyright complaint · Radio Lhasa</title>
+  <meta name="description" content="Report music played on Radio Lhasa that you hold the copyright to.">
+  <meta name="theme-color" content="#0d1424">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f3ee;
+      --surface: #ffffff;
+      --ink: #191512;
+      --muted: #6b625b;
+      --line: #e8ded3;
+      --accent: #e81e4d;
+      --accent-soft: rgba(232, 30, 77, .12);
+      --shadow: 0 2px 6px rgba(20, 16, 12, .06), 0 24px 60px rgba(20, 16, 12, .14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0c0b;
+        --surface: #1a1715;
+        --ink: #f4eee8;
+        --muted: #a89c92;
+        --line: #2e2824;
+        --accent: #ff4d72;
+        --accent-soft: rgba(255, 77, 114, .14);
+        --shadow: 0 2px 6px rgba(0, 0, 0, .4), 0 24px 60px rgba(0, 0, 0, .5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 17px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); }
+    .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px; }
+    nav { display: flex; align-items: center; padding: 20px 0; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: inherit; text-decoration: none; font-weight: 700;
+    }
+    h1 {
+      font: 800 clamp(30px, 6vw, 44px)/1.15 Fraunces, Georgia, serif;
+      margin: 24px 0 12px;
+    }
+    .intro { color: var(--muted); margin: 0 0 28px; }
+    form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+    }
+    @media (min-width: 600px) { form { padding: 32px; } }
+    fieldset { border: 0; margin: 0 0 24px; padding: 0; }
+    legend {
+      font: 600 13px/1.4 Inter, sans-serif;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 12px; padding: 0;
+    }
+    label { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+    label .opt { font-weight: 400; color: var(--muted); }
+    input[type=text], input[type=email], input[type=tel], textarea {
+      width: 100%;
+      font: inherit; font-size: 16px;
+      color: inherit; background: var(--bg);
+      border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+    .row { display: grid; gap: 0 16px; }
+    @media (min-width: 600px) { .row { grid-template-columns: 1fr 1fr; } }
+    .check {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-weight: 400; font-size: 15px; margin: 12px 0;
+    }
+    .check input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+    button {
+      font: 600 16px/1 Inter, sans-serif;
+      color: #fff; background: var(--accent);
+      border: 0; border-radius: 999px;
+      padding: 14px 26px; cursor: pointer;
+    }
+    button:hover { filter: brightness(1.08); }
+    .note { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+    .sent {
+      display: none;
+      background: var(--accent-soft); border-radius: 12px;
+      padding: 14px 16px; margin-top: 18px; font-size: 15px;
+    }
+    .sent.show { display: block; }
+    footer {
+      padding: 48px 0 36px; color: var(--muted); font-size: 13px;
+    }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./">
+        <img src="images/logo-nav.png" alt="" width="60" height="48">
+        Radio Lhasa
+      </a>
+    </nav>
+
+    <main>
+      <h1>Copyright complaint</h1>
+      <p class="intro">If Radio Lhasa has played music that you own the rights to, or that you represent, and you did not give permission, tell us here. We review every complaint and take music off the air when the complaint is valid. We reply by email.</p>
+
+      <form id="claim" novalidate>
+        <fieldset>
+          <legend>About you</legend>
+          <div class="row">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="org">Company or label <span class="opt">(optional)</span></label>
+              <input id="org" name="org" type="text" autocomplete="organization">
+            </div>
+            <div>
+              <label for="phone">Phone <span class="opt">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+          <label for="role">You are the</label>
+          <input id="role" name="role" type="text" placeholder="e.g. songwriter, singer, label, publisher, lawyer for the owner" required>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your work</legend>
+          <div class="row">
+            <div>
+              <label for="title">Song or recording title</label>
+              <input id="title" name="title" type="text" required>
+            </div>
+            <div>
+              <label for="artist">Artist</label>
+              <input id="artist" name="artist" type="text" required>
+            </div>
+          </div>
+          <label for="proof">How can we confirm you hold the rights? <span class="opt">(optional)</span></label>
+          <textarea id="proof" name="proof" placeholder="A link to the official release, a registration number, or anything else that helps"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Where you heard it</legend>
+          <label for="heard">When and on which station did you hear it?</label>
+          <textarea id="heard" name="heard" placeholder="e.g. 8 December, around 9 pm New York time, on the New York station. The “Now playing” title, if you saw it." required></textarea>
+          <label for="details">Anything else <span class="opt">(optional)</span></label>
+          <textarea id="details" name="details"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Statements</legend>
+          <label class="check"><input type="checkbox" id="faith" required>
+            <span>I believe in good faith that Radio Lhasa's use of this music is not authorized by the copyright owner, its agent, or the law.</span></label>
+          <label class="check"><input type="checkbox" id="accurate" required>
+            <span>The information in this complaint is accurate, and I am the copyright owner or am authorized to act on the owner's behalf.</span></label>
+          <label for="signature">Signature: type your full name</label>
+          <input id="signature" name="signature" type="text" required>
+        </fieldset>
+
+        <button type="submit">Send complaint</button>
+        <p class="note">Sending opens your email app with the complaint filled in; press Send there. If nothing opens, email us at <a id="addr-link" href="#"><span id="addr">our address</span></a>.</p>
+        <p class="sent" id="sent" role="status">Your email app should now be open with the complaint. Press Send there to reach us.</p>
+      </form>
+    </main>
+
+    <footer>© <span id="year">2026</span> Radio Lhasa · <a href="./">Back to the radio</a></footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // The address is put together here, not written in the page, to keep it from spam harvesters.
+    var TO = ["angelsflow5809", "gmail.com"].join("@");
+    document.getElementById("addr").textContent = TO;
+    document.getElementById("addr-link").href = "mailto:" + TO + "?subject=" + encodeURIComponent("Copyright complaint");
+
+    var form = document.getElementById("claim");
+    function v(id) { return document.getElementById(id).value.trim(); }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      // Show the browser's own messages for anything missing.
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      var lines = [
+        "COPYRIGHT COMPLAINT · Radio Lhasa",
+        "",
+        "Name: " + v("name"),
+        "Email: " + v("email"),
+        "Company or label: " + (v("org") || "-"),
+        "Phone: " + (v("phone") || "-"),
+        "Role: " + v("role"),
+        "",
+        "Work: " + v("title") + " by " + v("artist"),
+        "Proof of rights: " + (v("proof") || "-"),
+        "",
+        "Heard on Radio Lhasa: " + v("heard"),
+        "Other details: " + (v("details") || "-"),
+        "",
+        "[x] I believe in good faith that Radio Lhasa's use of this music is not authorized by the copyright owner, its agent, or the law.",
+        "[x] The information in this complaint is accurate, and I am the copyright owner or am authorized to act on the owner's behalf.",
+        "",
+        "Signature: " + v("signature"),
+        "Date: " + new Date().toISOString().slice(0, 10)
+      ];
+      var subject = "Copyright complaint: " + v("title") + " by " + v("artist");
+      location.href = "mailto:" + TO +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+      document.getElementById("sent").classList.add("show");
+    });
+  </script>
+</body>
+</html>
